@@ -32,18 +32,9 @@ jobs:
           echo "Outils Android $tools"
           "$tools/apksigner" verify --print-certs "$file" > "$RUNNER_TEMP/cert.txt"
           cat "$RUNNER_TEMP/cert.txt"
-          grep -Ex '^Signer .*certificate SHA-256 digest: e6e83b817b0cb15b57f9b18897f682da694ea90e0ef295386550547dc00a1683"$RUNNER_TEMP/cert.txt"
+          grep -Ex '^Signer .*certificate SHA-256 digest: e6e83b817b0cb15b57f9b18897f682da694ea90e0ef295386550547dc00a1683$' "$RUNNER_TEMP/cert.txt"
           "$tools/aapt" dump badging "$file" > "$RUNNER_TEMP/info.txt"
           head -1 "$RUNNER_TEMP/info.txt"
-          grep -F "package: name='fr.qeen.mobile' versionCode='$code' " "$RUNNER_TEMP/info.txt"
-          sha256sum "$file"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Version existante conservée."
-            exit 0
-          fi
-          gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "Qeen $version" --notes-file "notes/$tag.md" --latest
- "$RUNNER_TEMP/cert.txt"
-          "$tools/aapt" dump badging "$file" > "$RUNNER_TEMP/info.txt"
           grep -F "package: name='fr.qeen.mobile' versionCode='$code' " "$RUNNER_TEMP/info.txt"
           sha256sum "$file"
           if gh release view "$tag" >/dev/null 2>&1; then
